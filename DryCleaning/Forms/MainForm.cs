@@ -174,14 +174,17 @@ public class MainForm : Form
         ConfigureButton(addButton, "Добавить заявку");
         ConfigureButton(refreshButton, "Обновить список");
         ConfigureButton(printButton, "Печать квитанции");
+        ConfigureButton(totalButton, "Общая сумма");
 
         addButton.Click += AddButton_Click;
         refreshButton.Click += (_, _) => LoadOrders();
         printButton.Click += PrintButton_Click;
+        totalButton.Click += TotalButton_Click;
 
         buttonsPanel.Controls.Add(addButton);
         buttonsPanel.Controls.Add(refreshButton);
         buttonsPanel.Controls.Add(printButton);
+        buttonsPanel.Controls.Add(totalButton);
 
         inputTable.Controls.Add(buttonsPanel, 0, 3);
         inputTable.SetColumnSpan(buttonsPanel, 4);
@@ -422,5 +425,14 @@ public class MainForm : Form
         );
 
         e.HasMorePages = false;
+    }
+
+    private void TotalButton_Click(object? sender, EventArgs e)
+    {
+        decimal total = orderService.GetTotalCost();
+
+        using var form = new TotalForm(total);
+
+        form.ShowDialog(this);
     }
 }

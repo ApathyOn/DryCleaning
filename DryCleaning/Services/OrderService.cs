@@ -50,4 +50,9 @@ public class OrderService
     {
         return repository.GetAll();
     }
+
+    public decimal GetTotalCost()
+{
+    return repository.GetAll().Sum(order => order.Cost);
+}
 }
